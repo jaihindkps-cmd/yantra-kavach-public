@@ -1,12 +1,8 @@
-# yantra-kavach-public
+# यन्त्र-कवच (Yantra Kavach)
 
-Public configuration for the Yantra Kavach app. **No source code lives here.**
+आपका फ़ोन • आपका डेटा • आपका नियंत्रण
 
-| File | Used for |
-|---|---|
-| `PRIVACY.md` | Privacy policy URL for Google Play (must be publicly reachable) |
-| `paylink.json` | Payment link for the non-Play (direct APK) build. Edit `url` and commit; every install picks it up, no app update needed. Never shown in the Play build. |
-| `revoked.txt` | Revoked licence key ids |
-| `version.json` | Latest version for the update notice in the non-Play build |
+- डाउनलोड: [Releases](../../releases/latest) में नया `YantraKavach-*.apk`
+- गोपनीयता नीति: [PRIVACY.md](PRIVACY.md)
 
-Setup: create a **public** repo named `yantra-kavach-public` under the same account and copy these files to its root.
+© 2026 Er. Kshiteesh Singh. सर्वाधिकार सुरक्षित। इस नाम, निशान और ऐप की नकल, बदलाव या दोबारा बाँटना बिना लिखित अनुमति के मना है।
