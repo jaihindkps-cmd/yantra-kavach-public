@@ -1,0 +1,30 @@
+name: Validate config
+# हर push पर जाँच: ग़लत JSON / लिंक / header से सभी ऐप्स का config न टूटे
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate files
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          err = []
+          try:
+              v = json.load(open("version.json"))["version"]
+              if not re.fullmatch(r"\d+\.\d+\.\d+", v): err.append(f"version.json: '{v}' x.y.z नहीं है")
+          except Exception as e: err.append(f"version.json: {e}")
+          try:
+              u = json.load(open("paylink.json")).get("url", "")
+              if u and not (u.startswith("https://") or u.startswith("upi://pay?")):
+                  err.append(f"paylink.json: url https:// या upi://pay? से शुरू होना चाहिए: {u}")
+          except Exception as e: err.append(f"paylink.json: {e}")
+          lines = open("revoked.txt", encoding="utf-8").read().splitlines()
+          if not lines or lines[0].strip() != "# yk-revoked-v1": err.append("revoked.txt: पहली पंक्ति '# yk-revoked-v1' होनी चाहिए")
+          for i, l in enumerate(lines[1:], 2):
+              l = l.strip()
+              if l and not l.startswith("#") and not re.fullmatch(r"\S{1,128}", l):
+                  err.append(f"revoked.txt:{i}: '{l}' मान्य kid नहीं")
+          print("\n".join(err) or "सब ठीक ✓"); sys.exit(1 if err else 0)
+          PY
